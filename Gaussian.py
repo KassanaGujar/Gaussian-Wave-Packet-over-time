@@ -29,7 +29,7 @@ momentum_part = np.exp(1j * k0 * x) # multiply the Gaussian to give it momentum
 
 Psi = gaussian_part * momentum_part
 
-norm = np.trapz(np.abs(Psi)**2, x)
+norm = np.trapezoid(np.abs(Psi)**2, x)
 
 Psi = Psi / np.sqrt(norm) #normalizes wave function so that probability is always equal to ~1
 
@@ -46,7 +46,7 @@ for i in range(steps): #this is a normalization check isn't necessary and is red
     Psi_new = np.fft.ifft(Psi_k)
 
 # Normalize the wave function
-    norm = np.trapz(np.abs(Psi_new)**2, x)
+    norm = np.trapezoid(np.abs(Psi_new)**2, x)
     print(f"Step {i}: Norm = {norm}")
 
 
